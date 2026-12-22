@@ -1,6 +1,7 @@
 const $=selector=>document.querySelector(selector)
 const all=selector=>[...document.querySelectorAll(selector)]
-const pic=id=>'img/'+id+'.webp'
+const photoVersions={12:'c6d3a632',14:'5b53e06b',24:'96326638',32:'9e8a3207',208:'ef01e5af',210:'147d4fbe',212:'0d1081df',214:'8695d650'}
+const pic=id=>'img/'+id+'.webp'+(photoVersions[id]?'?v='+photoVersions[id]:'')
 const dialog=$('dialog')
 function show(content,light=false){
  dialog.classList.toggle('light',light)
@@ -106,6 +107,7 @@ function calc(){
 }
 all('[data-calc]').forEach(button=>button.onclick=calc)
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
+const galleryFocus={12:'88% center',32:'18% top'}
 const categories=['Спортивные площадки','Детские площадки','Дворы и бассейны','Кровли','Палубы и причалы','Входные группы','Технические помещения']
 const starts=[12,33,49,64,70,82,96,105]
 let group=[],pos=0,limit=4
@@ -130,6 +132,7 @@ function gallery(append=false){
    button.style.setProperty('--delay',k*.05+'s')
    button.innerHTML='<img loading="lazy" width="900" height="660" src="'+pic(id)+'" alt="">'+
      (captions[id]?'<small>'+captions[id]+'</small>':'')+'<span class="round">'+icon('arrow')+'</span>'
+   if(galleryFocus[id])button.querySelector('img').style.objectPosition=galleryFocus[id]
    button.onclick=()=>{
      pos=i
      show('<img alt="Объект компании"><p></p><div class="controls"><button aria-label="Назад">'+icon('forward')+'</button><b aria-live="polite"></b><button aria-label="Вперёд">'+icon('forward')+'</button></div>',true)
